@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>寒假心机作文班</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #fff7e6;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      text-align: center;
+    }
+    .banner {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* === 立即领取按钮 === */
+    .btn {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #ffb200, #ff6b00);
+      color: #fff;
+      font-size: 22px;
+      font-weight: bold;
+      padding: 16px 60px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 0 25px rgba(255, 153, 0, 0.6);
+      animation: pulse 1.8s infinite;
+      transition: all 0.3s ease;
+    }
+
+    /* 点击后按钮变暗的状态 */
+    .btn.disabled {
+      background: #ccc;
+      box-shadow: none;
+      cursor: not-allowed;
+      animation: none;
+      text-shadow: none;
+    }
+
+    @keyframes pulse {
+      0% { transform: translateX(-50%) scale(1); box-shadow: 0 0 20px rgba(255,153,0,0.6); }
+      50% { transform: translateX(-50%) scale(1.08); box-shadow: 0 0 35px rgba(255,153,0,0.8); }
+      100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 20px rgba(255,153,0,0.6); }
+    }
+
+    /* === 弹窗 === */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .popup-content {
+      background: #fff;
+      padding: 40px 50px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .popup-content h2 {
+      color: #ff9900;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+    .popup-content p {
+      color: #333;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+    .popup-content button {
+      background: linear-gradient(90deg, #ffb200, #ff6b00);
+      border: none;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner">
+    <img src="寒假心机作文班.png" alt="寒假心机作文班">
+    <button class="btn" id="claimBtn" onclick="showPopup()">立即领取</button>
+  </div>
+
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h2>🎉 课程领取成功！</h2>
+      <p>已成功报名【寒假心机作文班】</p>
+      <button onclick="closePopup()">知道啦</button>
+    </div>
+  </div>
+
+  <script>
+    function showPopup() {
+      // 显示弹窗
+      document.getElementById("popup").style.display = "flex";
+
+      // 禁用按钮（变暗 + 不可再次点击）
+      var btn = document.getElementById("claimBtn");
+      btn.classList.add("disabled");
+      btn.disabled = true;
+      btn.innerText = "已领取";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
